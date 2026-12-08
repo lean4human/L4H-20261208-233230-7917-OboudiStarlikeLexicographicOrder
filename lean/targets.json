@@ -24,6 +24,30 @@
           "value": "若该等价命题成立，在树的阶和最大度固定时，只需比较第一个不同的臂长即可确定独立多项式严格序。原文定理 14 给出了满足优超关系的元组之间的比较。猜想也涵盖前缀和相互交叉的元组。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton arms, equal tuples and repeated entries are allowed. No empty graph admits the required bijection. For the singleton tree k=0 both strict comparisons are false, and with k=1 only the two-vertex tree meets the common degree hypothesis. Paths with k=2 are retained exactly as written in the conjecture.",
+        "correspondence": {
+          "conclusion": "Strict lexicographic comparison of a over b is equivalent to strict graph comparison of H over G.",
+          "correspondence": "Both published languages match the original scope. The frozen Git manuscript and portal snapshot agree with the production record, and the target bytes match the publication request and management digest. The identical label bijection fixes the center and all arm edges.",
+          "definitions": "The endpoint construction comes from §4 p. 6, Figure 3 p. 7 and Theorem 9's proof p. 8. Independence polynomial, strict graph order and lexicographic order come from §§1, 3 and 5.",
+          "hypotheses": "Two weakly decreasing k-entry tuples of natural numbers ≥ 2, two finite simple trees with common order n and maximum degree k, each having precisely the stated endpoint-attached paths.",
+          "reviewer": "site-review-ORezn-CV6ehoNmAsUJv_T_-ze2qtH2giGBu5lx9Bzrg",
+          "scope": "This registers the full positive proposition of Conjecture 3 from the stated 2013 version as open-question. The weak totality conjecture and the other numbered problems have distinct claims.",
+          "source_statement": "Mohammad Reza Oboudi, arXiv:1303.3222v1, 13 March 2013, §6 Conjecture 3 p. 13 and abstract p. 1."
+        },
+        "dependencies": "The frozen toolchain is Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate proves the exact negation of the corrected frozen target with the standard axiom closure propext, Classical.choice and Quot.sound.",
+        "domains": "Natural n and k, finite simple graphs on Fin n, finite tuples Fin k → ℕ and real polynomials. Any finite tree of order n admits a relabelling of its vertices by Fin n.",
+        "evidence": {
+          "audit_sha256": "d427920656a137abed7603af10d6765d921b9ecdf5f48d67def205ef0d1b1b42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf0bcbc8f4c687572013ec1f51349f8718b5e11bd3978d4feea6ff7261abfddf"
+        },
+        "nonvacuity": "Both checked ten-vertex trees satisfy the full antecedent, including every center/arm pair in their bijections. Exhaustive independent-set enumeration gives the indicated distinct polynomials. I(H,x)-I(G,x) = x^4(1+3x) = 29/33554432 at x=-1/32, strictly inside the comparison interval of H.",
+        "preparer": "site-publication-5124796da44187bb0084f71708db865419ef936c",
+        "reviewer": "site-review-ORezn-CV6ehoNmAsUJv_T_-ze2qtH2giGBu5lx9Bzrg",
+        "source_sha256": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2",
+        "target_digest": "18dff3dd07bf961971f1811d98b662eabbd963594551fb2a654ebe345bc2f728"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "5124796da44187bb0084f71708db865419ef936c",
         "sha256": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18dff3dd07bf961971f1811d98b662eabbd963594551fb2a654ebe345bc2f728"
     }
   }
