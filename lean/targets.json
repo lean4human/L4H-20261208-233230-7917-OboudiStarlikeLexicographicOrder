@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233230-7917-OboudiStarlikeLexicographicOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,k$ be natural numbers and let $a=(a_1,\\ldots,a_k)$ and $b=(b_1,\\ldots,b_k)$ be weakly decreasing tuples of natural numbers with every entry at least $2$. Let $G=T(a_1,\\ldots,a_k)$ and $H=T(b_1,\\ldots,b_k)$ be finite simple trees of order $n$ and maximum degree $k$, with each arm attached to the center at an endpoint as specified below.\n\nDoes the following equivalence hold for every such choice?\n$$a\\succ_{\\rm lex} b \\quad\\Longleftrightarrow\\quad H\\succ G.$$\n\nHere $a\\succ_{\\rm lex} b$ means that at the first coordinate where the tuples differ, $a$ has the larger entry.",
+          "title": "Oboudi’s Conjecture 3 on lexicographic ordering of starlike trees",
+          "value": "The equivalence would determine the strict independence-polynomial order within each fixed-order, fixed-maximum-degree family using the first differing arm length. Theorem 14 gives a comparison for tuples ordered by majorization. The conjecture also addresses pairs whose prefix sums cross."
+        },
+        "zh": {
+          "statement": "设 $n,k$ 为自然数，$a=(a_1,\\ldots,a_k)$ 和 $b=(b_1,\\ldots,b_k)$ 为两个弱递减的自然数元组，每个分量至少为 $2$。设 $G=T(a_1,\\ldots,a_k)$ 与 $H=T(b_1,\\ldots,b_k)$ 均为 $n$ 阶且最大度为 $k$ 的有限简单树，且每条臂均按下述方式以端点连接中心。\n\n对所有满足这些条件的选取，以下等价关系是否成立？\n$$a\\succ_{\\rm lex} b \\quad\\Longleftrightarrow\\quad H\\succ G.$$\n\n这里 $a\\succ_{\\rm lex} b$ 表示在两个元组第一个不同的位置，$a$ 的分量较大。",
+          "title": "Oboudi 猜想 3：星状树的字典序与独立多项式序",
+          "value": "若该等价命题成立，在树的阶和最大度固定时，只需比较第一个不同的臂长即可确定独立多项式严格序。原文定理 14 给出了满足优超关系的元组之间的比较。猜想也涵盖前缀和相互交叉的元组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "§6, Conjecture 3, printed p. 13 (PDF p. 13). The abstract on p. 1 states the same equivalence.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Reza Oboudi posed the conjecture in the fixed 2013 preprint. Theorem 14 gives the comparison under majorization. TrureTuring gives a ten-vertex counterexample with tuples (6,3,3) and (5,5,2) and a Lean refutation at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "revision": "5124796da44187bb0084f71708db865419ef936c",
+        "sha256": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2"
+      },
+      "state": "preparing",
+      "target_digest": "18dff3dd07bf961971f1811d98b662eabbd963594551fb2a654ebe345bc2f728"
+    }
+  }
 }
