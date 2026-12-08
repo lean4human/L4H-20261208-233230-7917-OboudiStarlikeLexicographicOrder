@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $a=(a_1,\\ldots,a_k)$ and $b=(b_1,\\ldots,b_k)$ be weakly decreasing tuples of natural numbers with every entry at least $2$.",
+      "id": "decreasing-natural-tuples",
+      "lean_fragment": "Antitone a → Antitone b → (∀ i, 2 ≤ a i) → (∀ i, 2 ≤ b i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be finite simple trees of order $n$ and maximum degree $k$,",
+      "id": "common-order-and-degree",
+      "lean_fragment": "G.IsTree → H.IsTree → G.maxDegree = k → H.maxDegree = k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a degree-$k$ center whose deletion leaves the disjoint union of paths on $c_1-1,\\ldots,c_k-1$ vertices.",
+      "id": "arm-paths",
+      "lean_fragment": "G.degree (label none) = k ∧\n    (∀ u v : ArmVertex a,\n      G.Adj (label (some u)) (label (some v)) ↔\n        u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the center is adjacent to a vertex of that path exactly when its position is zero.",
+      "id": "center-attachment",
+      "lean_fragment": "(∀ u : ArmVertex a, G.Adj (label none) (label (some u)) ↔ u.2.val = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $U$, let $I(U,x)=\\sum_{r=0}^{|V(U)|}s_r(U)x^r$, where $s_r(U)$ counts the independent vertex sets of size $r$, including the empty set when $r=0$.",
+      "id": "independence-polynomial",
+      "lean_fragment": "∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By §3, $H\\succ G$ means that the two polynomials differ and $I(H,x)\\le I(G,x)$ for every $x\\in[\\xi(H),0]$.",
+      "id": "strict-graph-order",
+      "lean_fragment": "independencePolynomial G ≠ independencePolynomial H ∧\n    ∃ ξ : ℝ, IsGreatest {x | (independencePolynomial G).eval x = 0} ξ ∧\n      ∀ x ∈ Set.Icc ξ 0, (independencePolynomial G).eval x ≤ (independencePolynomial H).eval x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at the first coordinate where the tuples differ, $a$ has the larger entry.",
+      "id": "lexicographic-comparison",
+      "lean_fragment": "∃ i, b i < a i ∧ ∀ j, j < i → a j = b j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a\\succ_{\\rm lex} b \\quad\\Longleftrightarrow\\quad H\\succ G.$$",
+      "id": "full-equivalence",
+      "lean_fragment": "(LexGreater a b ↔ GraphGreater H G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5124796da44187bb0084f71708db865419ef936c",
+  "reading": {
+    "en": {
+      "contribution": "Theorem 14 addresses majorization. The endpoint-attached ten-vertex trees T(6,3,3) and T(5,5,2) have crossed prefix sums; the latter's polynomial exceeds the former's at x=-1/32 within its own comparison interval. This refutes the equivalence.",
+      "credit": "Mohammad Reza Oboudi posed Conjecture 3 in arXiv:1303.3222v1 on 13 March 2013. TrureTuring's fixed dossier and Lean result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e give the ten-vertex pair and polynomial argument; the candidate adapts that argument by proving the endpoint condition for both witnesses.",
+      "motivation": "Oboudi asks whether lexicographic order of the arms determines the strict independence-polynomial comparison among starlike trees of a fixed order and maximum degree.",
+      "statement": "Let $n,k$ be natural numbers and let $a=(a_1,\\ldots,a_k)$ and $b=(b_1,\\ldots,b_k)$ be weakly decreasing tuples of natural numbers with every entry at least $2$. Let $G=T(a_1,\\ldots,a_k)$ and $H=T(b_1,\\ldots,b_k)$ be finite simple trees of order $n$ and maximum degree $k$, with each arm attached to the center at an endpoint as specified below.\n\nDoes the following equivalence hold for every such choice?\n$$a\\succ_{\\rm lex} b \\quad\\Longleftrightarrow\\quad H\\succ G.$$\n\nHere $a\\succ_{\\rm lex} b$ means that at the first coordinate where the tuples differ, $a$ has the larger entry.",
+      "title": "Oboudi’s Conjecture 3 on lexicographic ordering of starlike trees"
+    },
+    "zh": {
+      "contribution": "原文定理 14 处理优超关系。端点相接的十顶点树 T(6,3,3) 与 T(5,5,2) 的前缀和交叉。后者在自己的比较区间内 x=-1/32 处的独立多项式值大于前者，否证完整等价命题。",
+      "credit": "Mohammad Reza Oboudi 于 2013 年 3 月 13 日的 arXiv:1303.3222v1 提出猜想 3。TrureTuring 的固定档案及提交 e1232e1d7d19b06c360ba2a2ced25cdf56be908e 中的 Lean 证明给出十顶点树对与多项式论证，修订解答补证两棵树的端点相接条件。",
+      "motivation": "Oboudi 考察固定阶数和最大度的星状树族中，臂长元组的字典序是否决定独立多项式的严格比较关系。",
+      "statement": "设 $n,k$ 为自然数，$a=(a_1,\\ldots,a_k)$ 和 $b=(b_1,\\ldots,b_k)$ 为两个弱递减的自然数元组，每个分量至少为 $2$。设 $G=T(a_1,\\ldots,a_k)$ 与 $H=T(b_1,\\ldots,b_k)$ 均为 $n$ 阶且最大度为 $k$ 的有限简单树，且每条臂均按下述方式以端点连接中心。\n\n对所有满足这些条件的选取，以下等价关系是否成立？\n$$a\\succ_{\\rm lex} b \\quad\\Longleftrightarrow\\quad H\\succ G.$$\n\n这里 $a\\succ_{\\rm lex} b$ 表示在两个元组第一个不同的位置，$a$ 的分量较大。",
+      "title": "Oboudi 猜想 3：星状树的字典序与独立多项式序"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-233230-7917-OboudiStarlikeLexicographicOrder",
+  "review_scope": {
+    "boundary_cases": "Singleton arms, equal tuples and repeated entries are allowed. No empty graph admits the required bijection. For the singleton tree k=0 both strict comparisons are false, and with k=1 only the two-vertex tree meets the common degree hypothesis. Paths with k=2 are retained exactly as written in the conjecture.",
+    "correspondence": {
+      "conclusion": "Strict lexicographic comparison of a over b is equivalent to strict graph comparison of H over G.",
+      "correspondence": "Both published languages match the original scope. The frozen Git manuscript and portal snapshot agree with the production record, and the target bytes match the publication request and management digest. The identical label bijection fixes the center and all arm edges.",
+      "definitions": "The endpoint construction comes from §4 p. 6, Figure 3 p. 7 and Theorem 9's proof p. 8. Independence polynomial, strict graph order and lexicographic order come from §§1, 3 and 5.",
+      "hypotheses": "Two weakly decreasing k-entry tuples of natural numbers ≥ 2, two finite simple trees with common order n and maximum degree k, each having precisely the stated endpoint-attached paths.",
+      "reviewer": "site-review-ORezn-CV6ehoNmAsUJv_T_-ze2qtH2giGBu5lx9Bzrg",
+      "scope": "This registers the full positive proposition of Conjecture 3 from the stated 2013 version as open-question. The weak totality conjecture and the other numbered problems have distinct claims.",
+      "source_statement": "Mohammad Reza Oboudi, arXiv:1303.3222v1, 13 March 2013, §6 Conjecture 3 p. 13 and abstract p. 1."
+    },
+    "dependencies": "The frozen toolchain is Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The candidate proves the exact negation of the corrected frozen target with the standard axiom closure propext, Classical.choice and Quot.sound.",
+    "domains": "Natural n and k, finite simple graphs on Fin n, finite tuples Fin k → ℕ and real polynomials. Any finite tree of order n admits a relabelling of its vertices by Fin n.",
+    "nonvacuity": "Both checked ten-vertex trees satisfy the full antecedent, including every center/arm pair in their bijections. Exhaustive independent-set enumeration gives the indicated distinct polynomials. I(H,x)-I(G,x) = x^4(1+3x) = 29/33554432 at x=-1/32, strictly inside the comparison interval of H.",
+    "preparer": "site-publication-5124796da44187bb0084f71708db865419ef936c",
+    "reviewer": "site-review-ORezn-CV6ehoNmAsUJv_T_-ze2qtH2giGBu5lx9Bzrg",
+    "source_sha256": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2",
+    "target_digest": "18dff3dd07bf961971f1811d98b662eabbd963594551fb2a654ebe345bc2f728"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "§6, Conjecture 3, printed p. 13 (PDF p. 13). The abstract on p. 1 states the same equivalence.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Reza Oboudi posed the conjecture in the fixed 2013 preprint. Theorem 14 gives the comparison under majorization. TrureTuring gives a ten-vertex counterexample with tuples (6,3,3) and (5,5,2) and a Lean refutation at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "revision": "5124796da44187bb0084f71708db865419ef936c",
+    "sha256": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2"
+  },
+  "source_digest": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2",
+  "sources": {
+    "README.md": {
+      "sha256": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Topology.Algebra.Polynomial\n\nopen Finset Polynomial SimpleGraph\nopen scoped Polynomial\n\n/-- A vertex on arm `i`, whose path after center deletion has `a i - 1` vertices. -/\nabbrev OboudiStarlikeOrder.ArmVertex {k : ℕ} (a : Fin k → ℕ) :=\n  Σ i : Fin k, Fin (a i - 1)\n\n/-- The center has degree `k` and joins exactly the initial vertex of each arm.\nThe other edges are consecutive steps within an arm. -/\ndef OboudiStarlikeOrder.HasArms {n k : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (a : Fin k → ℕ) : Prop :=\n  ∃ label : Option (ArmVertex a) ≃ Fin n,\n    G.degree (label none) = k ∧\n    (∀ u v : ArmVertex a,\n      G.Adj (label (some u)) (label (some v)) ↔\n        u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)) ∧\n    (∀ u : ArmVertex a, G.Adj (label none) (label (some u)) ↔ u.2.val = 0)\n\ndef OboudiStarlikeOrder.LexGreater {k : ℕ} (a b : Fin k → ℕ) : Prop :=\n  ∃ i, b i < a i ∧ ∀ j, j < i → a j = b j\n\nnoncomputable def OboudiStarlikeOrder.independencePolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ[X] :=\n  ∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r\n\n/-- Strict graph order with the interval starting at the greatest real root for `G`. -/\ndef OboudiStarlikeOrder.GraphGreater {n : ℕ} (G H : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] [DecidableRel H.Adj] : Prop :=\n  independencePolynomial G ≠ independencePolynomial H ∧\n    ∃ ξ : ℝ, IsGreatest {x | (independencePolynomial G).eval x = 0} ξ ∧\n      ∀ x ∈ Set.Icc ξ 0, (independencePolynomial G).eval x ≤ (independencePolynomial H).eval x\n\nopen OboudiStarlikeOrder\n\n/-- Oboudi, arXiv:1303.3222v1, §6, Conjecture 3. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n k : ℕ) (a b : Fin k → ℕ) (G H : SimpleGraph (Fin n)),\n    Antitone a → Antitone b → (∀ i, 2 ≤ a i) → (∀ i, 2 ≤ b i) →\n    G.IsTree → H.IsTree → G.maxDegree = k → H.maxDegree = k →\n    HasArms G a → HasArms H b →\n    (LexGreater a b ↔ GraphGreater H G)\n",
+    "state": "preparing",
+    "target_digest": "18dff3dd07bf961971f1811d98b662eabbd963594551fb2a654ebe345bc2f728"
+  },
+  "target_id": "proposition"
+}
