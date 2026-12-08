@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal entries are allowed, and a singleton arm after center deletion has tuple entry 2.",
+      "clause": "decreasing-natural-tuples",
+      "conclusion": "The comparison uses the original tuples with their order preserved.",
+      "definitions": "Antitone imposes weakly decreasing entries in the usual order of Fin k.",
+      "dependencies": "Fin and Antitone are standard Lean and Mathlib definitions.",
+      "hypotheses": "Every component is at least 2, exactly as printed in Conjecture 3.",
+      "nonvacuity": "The tuples (6,3,3) and (5,5,2) satisfy both bounds.",
+      "quantifiers": "Both tuples are arbitrary functions Fin k → ℕ with common length k.",
+      "scope_and_credit": "Oboudi, arXiv:1303.3222v1, §6, Conjecture 3, p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No empty graph realizes a center bijection. For k=1 the maximum-degree premise restricts to the two-vertex tree. For k=2 the graphs are paths.",
+      "clause": "common-order-and-degree",
+      "conclusion": "The two members of the equivalence concern these same two trees.",
+      "definitions": "SimpleGraph has symmetric irreflexive adjacency and Fin n has exactly n vertices; IsTree requires connectedness and acyclicity.",
+      "dependencies": "The graph tree predicates and maximum degree use Mathlib.Combinatorics.SimpleGraph.",
+      "hypotheses": "Both trees have maximum degree k.",
+      "nonvacuity": "Both ten-vertex witnesses have nine edges, are connected, and have maximum degree three.",
+      "quantifiers": "Both G and H range over SimpleGraph (Fin n) for each n and k.",
+      "scope_and_credit": "Oboudi's Conjecture 3 explicitly requires common order and maximum degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arm of size one after deleting the center has no internal edges. The empty tuple, if admitted, describes only the singleton tree.",
+      "clause": "arm-paths",
+      "conclusion": "The cardinality equation n = sum a_i - k + 1 follows from the bijection and the entry bounds.",
+      "definitions": "ArmVertex is the dependent sum of Fin (a i - 1), with none representing the center. The biconditional characterizes every pair of arm vertices.",
+      "dependencies": "Fin, dependent sums, Option and Equiv encode finite graph relabeling.",
+      "hypotheses": "The degree-k center and precisely the specified disjoint consecutive paths must exist for both graphs.",
+      "nonvacuity": "The arm labels (1,2,3,4,5), (6,7), (8,9) and (1,2,3,4), (5,6,7,8), (9) explicitly realize the required bijections.",
+      "quantifiers": "For each of G and H there exists a bijection from Option (ArmVertex a) or Option (ArmVertex b), respectively, onto Fin n.",
+      "scope_and_credit": "Oboudi §4, p. 6 and Figure 3, p. 7 give the path construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single-vertex arm connects at its only vertex. Symmetry handles the reverse orientation and irreflexivity excludes a center loop.",
+      "clause": "center-attachment",
+      "conclusion": "The graph is precisely the endpoint-attached construction. Every noncentral vertex has degree at most two.",
+      "definitions": "Position zero names the path endpoint. The biconditional enforces all and only edges from the center to the first vertex of each arm.",
+      "dependencies": "SimpleGraph adjacency and the same Equiv as the arm-path clause.",
+      "hypotheses": "Both HasArms premises incorporate the endpoint condition in addition to the internal-edge and center-degree conditions.",
+      "nonvacuity": "The witnesses connect 0 to 1,6,8 and 1,5,9, respectively. All 720 labellings of the prior six-vertex two-branch graph fail the corrected condition.",
+      "quantifiers": "The quantified arm vertex ranges over every arm and position under the same label bijection that witnesses the internal edges.",
+      "scope_and_credit": "The construction is fixed by Oboudi p. 6, Figure 3 p. 7 and the edge list in the proof of Theorem 9 p. 8, which contains vv_1^i for each arm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set contributes one and degrees beyond the independence number have zero coefficient.",
+      "clause": "independence-polynomial",
+      "conclusion": "Evaluating this real polynomial gives exactly the function used in the graph order.",
+      "definitions": "indepSetFinset enumerates the r-element independent vertex sets; C embeds its cardinality as a constant polynomial.",
+      "dependencies": "The frozen Mathlib supplies finite independent sets, real polynomials and their evaluation.",
+      "hypotheses": "For finite simple graphs all independent sets occur in this range.",
+      "nonvacuity": "Exhaustive enumeration of both graphs' 1024 subsets gives coefficients (1,10,36,57,38,7) and (1,10,36,57,39,10).",
+      "quantifiers": "The sum ranges from r=0 through n, applied separately to either graph.",
+      "scope_and_credit": "Oboudi's abstract and §1 define the independence polynomial and the empty-set convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 both values are 1. If the polynomials coincide the strict order is false. A nonempty tree has a greatest real root under the source's Theorem 1.",
+      "clause": "strict-graph-order",
+      "conclusion": "The required inequality is I(H,x) ≤ I(G,x); at x=-1/32 it fails in the two checked trees.",
+      "definitions": "IsGreatest requires membership in the root set and dominance of all other members. GraphGreater H G therefore uses the root of H.",
+      "dependencies": "Real polynomial evaluation, IsGreatest and Set.Icc are standard Mathlib notions.",
+      "hypotheses": "Distinct polynomials are required for strictness; the source's real-root existence holds for nonempty graphs.",
+      "nonvacuity": "I(H,-1)=-1 and I(H,0)=1. For x≥-1/32 its positive-factor decomposition gives I(H,x)>0, so -1/32 lies in the required interval.",
+      "quantifiers": "There exists a greatest real zero of the first graph's polynomial, and the inequality holds for every real x in the closed interval from that zero to zero.",
+      "scope_and_credit": "Oboudi §3 pp. 3–4 gives the weak order and strictness. The explicit counterexample is credited to TrureTuring at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a=b or k=0 no such index exists.",
+      "clause": "lexicographic-comparison",
+      "conclusion": "This is the left-hand side of the asserted equivalence.",
+      "definitions": "Strict lexicographic comparison is expressed using b i < a i.",
+      "dependencies": "Fin uses the standard total order.",
+      "hypotheses": "The tuples are decreasing natural tuples of the same length.",
+      "nonvacuity": "For (6,3,3) and (5,5,2) index zero is the first difference and 6>5.",
+      "quantifiers": "An index i in Fin k exists, and all earlier indices j agree.",
+      "scope_and_credit": "Oboudi §5 p. 9 defines the strict tuple order used in Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical tuples give isomorphic trees with identical polynomials. The same maximum degree and n force equal tuple sums. The majorization condition of Theorem 14 is absent, as required.",
+      "clause": "full-equivalence",
+      "conclusion": "The two strict comparisons are equivalent in the reversed graph order, as the original conjecture asserts.",
+      "definitions": "Both sides use the strict orders described by the preceding clauses.",
+      "dependencies": "The proof candidate establishes the full negation of wishpool_target_prop using both corrected HasArms witnesses, finite independent-set counts and polynomial inequalities.",
+      "hypotheses": "All tuple, tree, degree and endpoint-attached arm hypotheses precede this biconditional.",
+      "nonvacuity": "The checked ten-vertex pair has lexicographic comparison true and strict graph comparison false. Their prefix sums (6,9,12) and (5,10,12) cross.",
+      "quantifiers": "The universal proposition ranges over all n,k, both tuples and both labelled trees subject to the stated premises.",
+      "scope_and_credit": "Oboudi's §6 Conjecture 3 and abstract, arXiv:1303.3222v1. The nearby weak-totality question and Conjectures 1 and 2 are distinct. TrureTuring supplies the finite counterexample and earlier Lean argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf0bcbc8f4c687572013ec1f51349f8718b5e11bd3978d4feea6ff7261abfddf",
+  "repository": "lean4human/L4H-20261208-233230-7917-OboudiStarlikeLexicographicOrder",
+  "reviewer_operation": "site-review-ORezn-CV6ehoNmAsUJv_T_-ze2qtH2giGBu5lx9Bzrg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the complete §6 Conjecture 3 on p. 13 of arXiv:1303.3222v1, plus all its relevant definitions in §§1, 3, 4 and 5. The author of the fixed source is Mohammad Reza Oboudi, as the first page and arXiv version confirm. The two sorted tuples, entry bounds, common tree order and maximum degree, precise endpoint-attached construction, independence polynomial, strict graph order, strict lexicographic order, and full reversed biconditional are present in both frozen statements and the actual Lean bytes. The path-edge and center-edge biconditionals use one bijection, hence define exactly Figure 3 and the edge list in the proof of Theorem 9. Independent checks of the ten-vertex pair verify all hypotheses, the coefficients, the existence of H's greatest real zero, and a strict inequality opposing H ≻ G at x=-1/32. The formal candidate establishes the negation of the full frozen target. The authorship and prior-credit record distinguish the original 2013 proposal from TrureTuring's fixed counterexample. Theorem 14 is a special majorization result, and the weak totality question has a different scope.",
+  "source_digest": "d62941d0fa44d29e77892a7bb57e53c60cb351c1f4f8600b3740260e0331dae2",
+  "target_id": "proposition"
+}
