@@ -1,6 +1,8 @@
 /- Copyright 2026 The Omega Institute. Licensed under Apache-2.0. -/
 import Target
+import Mathlib.Data.Finset.Powerset
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -12,12 +14,7 @@ The finite witnesses and polynomial argument are adapted from TrureTuring's
 The arm proofs also check the center edges in the bijections for the corrected target.
 -/
 
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-
-namespace OboudiStarlikeOrder.Counterexample
-
-open Finset Polynomial SimpleGraph
+open Finset OboudiStarlikeOrder Polynomial SimpleGraph
 open scoped Polynomial
 
 private def a : Fin 3 → ℕ := ![6, 3, 3]
@@ -97,19 +94,38 @@ private theorem maxDegreeB : (graph parentB).maxDegree = 3 := by decide
 private def coefficientsA : Fin 11 → ℕ := ![1, 10, 36, 57, 38, 7, 0, 0, 0, 0, 0]
 private def coefficientsB : Fin 11 → ℕ := ![1, 10, 36, 57, 39, 10, 0, 0, 0, 0, 0]
 
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 4000000 in
--- Kernel reduction enumerates the independent subsets of each size.
+/-- Enumerate only subsets of the required size and test each possible parent edge. -/
+private theorem indepSetFinset_graph (parent : Fin 10 → Fin 10) (r : ℕ) :
+    (graph parent).indepSetFinset r =
+      ((univ : Finset (Fin 10)).powersetCard r).filter
+        (fun s => ∀ v ∈ s, parent v < v → parent v ∉ s) := by
+  ext s
+  rw [mem_indepSetFinset_iff, mem_filter, mem_powersetCard]
+  constructor
+  · intro hs
+    refine ⟨⟨subset_univ _, hs.card_eq⟩, ?_⟩
+    intro v hv hlt hp
+    have hadj : (graph parent).Adj (parent v) v := Or.inl ⟨hlt, rfl⟩
+    exact hs.isIndepSet hp hv (ne_of_lt hlt) hadj
+  · rintro ⟨⟨_, hcard⟩, hs⟩
+    refine ⟨?_, hcard⟩
+    intro u hu v hv _ hadj
+    change (u < v ∧ parent v = u) ∨ (v < u ∧ parent u = v) at hadj
+    rcases hadj with ⟨hlt, rfl⟩ | ⟨hlt, rfl⟩
+    · exact hs v hv hlt hu
+    · exact hs u hu hlt hv
+
 private theorem countsA : ∀ r : Fin 11,
     ((graph parentA).indepSetFinset r.val).card = coefficientsA r := by
-  decide
+  intro r
+  rw [indepSetFinset_graph]
+  fin_cases r <;> decide +kernel
 
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 4000000 in
--- Kernel reduction enumerates the independent subsets of each size.
 private theorem countsB : ∀ r : Fin 11,
     ((graph parentB).indepSetFinset r.val).card = coefficientsB r := by
-  decide
+  intro r
+  rw [indepSetFinset_graph]
+  fin_cases r <;> decide +kernel
 
 private theorem eval_independencePolynomial {n : ℕ} (G : SimpleGraph (Fin n))
     [DecidableRel G.Adj] (x : ℝ) :
@@ -172,7 +188,7 @@ private theorem difference (x : ℝ) :
   ring
 
 /-- The ten-vertex counterexample refutes the endpoint-attached target. -/
-theorem disproof : ¬ wishpool_target_prop := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
   have hlex : LexGreater a b := by
     refine ⟨0, by decide, fun j hj => ?_⟩
@@ -196,8 +212,3 @@ theorem disproof : ¬ wishpool_target_prop := by
   have hd := difference (-(1 / 32 : ℝ))
   norm_num at hd
   linarith
-
-end OboudiStarlikeOrder.Counterexample
-
-theorem wishpool_disproof : ¬ wishpool_target_prop :=
-  OboudiStarlikeOrder.Counterexample.disproof
